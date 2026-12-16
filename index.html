@@ -1,98 +1,98 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="鑷缓 microeco-amplicon SKILL銆佸疄闄呰皟鐢ㄨ褰曘€佸畼鏂圭ず渚嬪鐜颁笌鏁版嵁鍒嗘瀽鎶ュ憡銆?>
-  <title>microeco 鎵╁瀛愬垎鏋?路 AI4S 宸ヤ綔娴?/title>
+  <meta name="description" content="自建 microeco-amplicon SKILL、实际调用记录、官方示例复现与数据分析报告。">
+  <title>microeco 扩增子分析 · AI4S 工作流</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="hero">
-    <span class="eyebrow">AI4S WORKFLOW 路 OFFICIAL EXAMPLE REPRODUCTION</span>
-    <h1>璁╂墿澧炲瓙鍒嗘瀽鎴愪负鍙鐢ㄧ殑璇佹嵁宸ヤ綔娴?/h1>
-    <p>鑷缓 <strong>microeco-amplicon</strong> SKILL锛屾妸瀹樻柟 16S rRNA 鏂囨。銆佺粺璁″垎鏋愩€佸彲瑙嗗寲銆佽川閲忔鏌ュ拰缁撹绛夌骇灏佽涓哄彲閲嶅璋冪敤鐨勯」鐩祦绋嬨€?/p>
+    <span class="eyebrow">AI4S WORKFLOW · OFFICIAL EXAMPLE REPRODUCTION</span>
+    <h1>让扩增子分析成为可复用的证据工作流</h1>
+    <p>自建 <strong>microeco-amplicon</strong> SKILL，把官方 16S rRNA 文档、统计分析、可视化、质量检查和结论等级封装为可重复调用的项目流程。</p>
     <div class="hero-meta">
-      <span>R 4.6.2</span><span>microeco 2.5.0</span><span>90 samples</span><span>涓庡畼鏂规枃妗ｉ€愰」鏍稿</span>
+      <span>R 4.6.2</span><span>microeco 2.5.0</span><span>90 samples</span><span>与官方文档逐项核对</span>
     </div>
   </header>
   <nav>
-    <a href="#workflow">宸ヤ綔娴?/a><a href="#results">鏍稿績缁撴灉</a><a href="#figures">鍙鍖?/a>
-    <a href="#interpretation">缁撹杈圭晫</a><a href="#reproduce">澶嶇幇涓庝笅杞?/a>
+    <a href="#workflow">工作流</a><a href="#results">核心结果</a><a href="#figures">可视化</a>
+    <a href="#interpretation">结论边界</a><a href="#reproduce">复现与下载</a>
   </nav>
   <main>
     <section id="workflow">
-      <div class="section-head"><div class="kicker">01 路 SKILL design</div><h2>浠庝竴涓棶棰樺埌鍙璁＄殑鍒嗘瀽閾?/h2></div>
+      <div class="section-head"><div class="kicker">01 · SKILL design</div><h2>从一个问题到可审计的分析链</h2></div>
       <div class="flow">
-        <div class="card step"><b>杈撳叆涓庤璁?/b><small>妫€鏌ョ壒寰佽〃銆佸垎绫昏〃銆佸厓鏁版嵁鍜屽垎缁勶紱鍘熷 FASTQ 鏄庣‘浜ょ粰 QIIME 2/DADA2銆?/small></div>
-        <div class="card step"><b>鏁版嵁棰勫鐞?/b><small>鍒涘缓 microtable锛屼繚鐣欏師濮?clone锛屾竻鐞嗗垎绫诲悕銆佽繃婊ゆ薄鏌撳拰浣庝赴搴︾壒寰併€?/small></div>
-        <div class="card step"><b>鎺㈢储涓庢楠?/b><small>缁勬垚銆丄lpha銆丳CoA銆丳ERMANOVA銆丳ERMDISP 涓庡樊寮備赴搴﹀舰鎴愭牳蹇冮摼銆?/small></div>
-        <div class="card step"><b>瑙ｉ噴涓庡彲瑙嗗寲</b><small>鐜妯″瀷銆佺綉缁溿€佸姛鑳藉拰鏈哄櫒瀛︿範鎸夌瀛﹂棶棰橀€夋嫨鎬у姞鍏ワ紝淇濆瓨鍥炬簮鏁版嵁銆?/small></div>
-        <div class="card step"><b>鍙拷婧粨璁?/b><small>姣忎釜缁撹鍏宠仈鏍锋湰銆佹柟娉曘€佹晥搴旀柟鍚戙€丗DR銆佽蒋浠剁増鏈拰缁撴灉琛紱鍖哄垎鍏宠仈涓庡洜鏋溿€?/small></div>
+        <div class="card step"><b>输入与设计</b><small>检查特征表、分类表、元数据和分组；原始 FASTQ 明确交给 QIIME 2/DADA2。</small></div>
+        <div class="card step"><b>数据预处理</b><small>创建 microtable，保留原始 clone，清理分类名、过滤污染和低丰度特征。</small></div>
+        <div class="card step"><b>探索与检验</b><small>组成、Alpha、PCoA、PERMANOVA、PERMDISP 与差异丰度形成核心链。</small></div>
+        <div class="card step"><b>解释与可视化</b><small>环境模型、网络、功能和机器学习按科学问题选择性加入，保存图源数据。</small></div>
+        <div class="card step"><b>可追溯结论</b><small>每个结论关联样本、方法、效应方向、FDR、软件版本和结果表；区分关联与因果。</small></div>
       </div>
     </section>
 
     <section id="results">
-      <div class="section-head"><div class="kicker">02 路 Verified output</div><h2>瀹為檯璋冪敤 SKILL 寰楀埌鐨勭粨鏋?/h2></div>
+      <div class="section-head"><div class="kicker">02 · Verified output</div><h2>实际调用 SKILL 得到的结果</h2></div>
       <div class="grid four">
-        <div class="card metric"><strong>13,296</strong><span>杩囨护鍚庣壒寰侊紱杈撳叆涓?13,628</span></div>
-        <div class="card metric"><strong>0.207</strong><span>PERMANOVA R虏锛沺 = 0.001</span></div>
-        <div class="card metric"><strong>75 / 81</strong><span>鑷冲皯鍦ㄤ竴绉嶄袱涓ゆ瘮杈冧腑鏄捐憲鐨勫睘</span></div>
-        <div class="card metric"><strong>0.307</strong><span>db-RDA R虏锛涙牎姝ｅ悗涓?0.239</span></div>
+        <div class="card metric"><strong>13,296</strong><span>过滤后特征；输入为 13,628</span></div>
+        <div class="card metric"><strong>0.207</strong><span>PERMANOVA R²；p = 0.001</span></div>
+        <div class="card metric"><strong>75 / 81</strong><span>至少在一种两两比较中显著的属</span></div>
+        <div class="card metric"><strong>0.307</strong><span>db-RDA R²；校正后为 0.239</span></div>
       </div>
       <div class="grid two" style="margin-top:18px">
-        <div class="card"><h3>缇よ惤缁撴瀯涓庣鏁ｅ害</h3><p>PERMANOVA 鏄剧ず IW/CW/TW 涓庣兢钀界粍鎴愭樉钁楃浉鍏筹紱PERMDISP 鍚屾椂鏄捐憲锛岃鏄庣粍鍐呯鏁ｅ害涔熶笉鍚屻€傚洜姝や笉鑳芥妸 R虏 瑙ｉ噴涓虹函绮圭殑缁勪腑蹇冨樊寮傘€?/p></div>
-        <div class="card"><h3>Alpha 澶氭牱鎬?/h3><p>Chao1 涓?ACE 缁?FDR 鏍℃鍚庝粛鏈夊樊寮傦紝鑰?Observed richness銆丼hannon銆丼impson 涓?Pielou 鍧囧寑搴︽棤鏄捐憲宸紓銆?/p></div>
-        <div class="card"><h3>宸紓灞?/h3><p>TW 涓?Pedobacter銆丗lavobacterium銆乀hiobacillus 杈冮珮锛汣W 涓?Robiginitalea銆丼ulfurovum 杈冮珮锛汭W 涓?Candidatus Solibacter銆丅ryobacter 杈冮珮銆?/p></div>
-        <div class="card"><h3>鐜鍏宠仈</h3><p>Temperature銆乸H銆丳recipitation 鍜?Conductivity 鐨勮竟闄呭叧鑱旀渶寮恒€傞『搴?db-RDA 妫€楠岃繕璇嗗埆鍑?TOC銆丯H4 绛夊彉閲忋€?/p></div>
+        <div class="card"><h3>群落结构与离散度</h3><p>PERMANOVA 显示 IW/CW/TW 与群落组成显著相关；PERMDISP 同时显著，说明组内离散度也不同。因此不能把 R² 解释为纯粹的组中心差异。</p></div>
+        <div class="card"><h3>Alpha 多样性</h3><p>Chao1 与 ACE 经 FDR 校正后仍有差异，而 Observed richness、Shannon、Simpson 与 Pielou 均匀度无显著差异。</p></div>
+        <div class="card"><h3>差异属</h3><p>TW 中 Pedobacter、Flavobacterium、Thiobacillus 较高；CW 中 Robiginitalea、Sulfurovum 较高；IW 中 Candidatus Solibacter、Bryobacter 较高。</p></div>
+        <div class="card"><h3>环境关联</h3><p>Temperature、pH、Precipitation 和 Conductivity 的边际关联最强。顺序 db-RDA 检验还识别出 TOC、NH4 等变量。</p></div>
       </div>
     </section>
 
     <section id="figures">
-      <div class="section-head"><div class="kicker">03 路 Figures</div><h2>瀹樻柟绀轰緥鐨勫彲瑙嗗寲浜х墿</h2></div>
+      <div class="section-head"><div class="kicker">03 · Figures</div><h2>官方示例的可视化产物</h2></div>
       <div class="tabs" role="tablist">
-        <button class="active" data-target="fig-composition">闂ㄧ粍鎴?/button>
-        <button data-target="fig-alpha">Alpha 澶氭牱鎬?/button>
+        <button class="active" data-target="fig-composition">门组成</button>
+        <button data-target="fig-alpha">Alpha 多样性</button>
         <button data-target="fig-pcoa">PCoA</button>
-        <button data-target="fig-diff">宸紓灞?/button>
+        <button data-target="fig-diff">差异属</button>
         <button data-target="fig-env">db-RDA</button>
       </div>
-      <div id="fig-composition" class="figure-panel active card"><img src="phylum_composition.png" alt="IW銆丆W銆乀W 涓夌粍鐨勯棬姘村钩鐗╃缁勬垚"><div class="caption">浼樺娍闂ㄦ弿杩板浘銆俆W 鐨?Bacteroidetes 涓?CW 鐨?Proteobacteria 鐩稿杈冮珮銆?/div></div>
-      <div id="fig-alpha" class="figure-panel card"><img src="alpha_shannon.png" alt="涓夌粍 Shannon 澶氭牱鎬у垎甯?><div class="caption">Shannon 鍧囧€兼湁宸紓浣?Kruskal-Wallis 缁?FDR 鏍℃鍚庝笉鏄捐憲銆?/div></div>
-      <div id="fig-pcoa" class="figure-panel card"><img src="pcoa_bray.png" alt="Bray-Curtis PCoA 鎺掑簭"><div class="caption">PCoA 灞曠ず鏍锋湰澶氬厓缁撴瀯锛涚粺璁″垽鏂渶鍚屾椂鍙傝€?PERMANOVA 涓?PERMDISP銆?/div></div>
-      <div id="fig-diff" class="figure-panel card"><img src="genus_wilcox_bar.png" alt="灞炴按骞?Wilcoxon 宸紓涓板害鏉″舰鍥?><div class="caption">灞炴按骞冲樊寮傜粨鏋滐紝FDR 鏍℃锛涘睘浜庡彂鐜版€ц瘉鎹€?/div></div>
-      <div id="fig-env" class="figure-panel card"><img src="dbrda_environment.png" alt="缇よ惤涓庣幆澧冨洜瀛愮殑 db-RDA"><div class="caption">db-RDA 鏄剧ず鐜鍙橀噺涓庣兢钀界粨鏋勭浉鍏筹紝涓嶄唬琛ㄧ幆澧冨奖鍝嶅凡琚瘉鏄庝负鍥犳灉銆?/div></div>
+      <div id="fig-composition" class="figure-panel active card"><img src="phylum_composition.png" alt="IW、CW、TW 三组的门水平物种组成"><div class="caption">优势门描述图。TW 的 Bacteroidetes 与 CW 的 Proteobacteria 相对较高。</div></div>
+      <div id="fig-alpha" class="figure-panel card"><img src="alpha_shannon.png" alt="三组 Shannon 多样性分布"><div class="caption">Shannon 均值有差异但 Kruskal-Wallis 经 FDR 校正后不显著。</div></div>
+      <div id="fig-pcoa" class="figure-panel card"><img src="pcoa_bray.png" alt="Bray-Curtis PCoA 排序"><div class="caption">PCoA 展示样本多元结构；统计判断需同时参考 PERMANOVA 与 PERMDISP。</div></div>
+      <div id="fig-diff" class="figure-panel card"><img src="genus_wilcox_bar.png" alt="属水平 Wilcoxon 差异丰度条形图"><div class="caption">属水平差异结果，FDR 校正；属于发现性证据。</div></div>
+      <div id="fig-env" class="figure-panel card"><img src="dbrda_environment.png" alt="群落与环境因子的 db-RDA"><div class="caption">db-RDA 显示环境变量与群落结构相关，不代表环境影响已被证明为因果。</div></div>
     </section>
 
     <section id="interpretation">
-      <div class="section-head"><div class="kicker">04 路 Claim boundaries</div><h2>鍝簺缁撹鍙互璇达紝鍝簺涓嶈兘璇?/h2></div>
+      <div class="section-head"><div class="kicker">04 · Claim boundaries</div><h2>哪些结论可以说，哪些不能说</h2></div>
       <table>
-        <thead><tr><th>璇佹嵁</th><th>鏀寔鐨勮娉?/th><th>涓嶈兘鎺ㄥ嚭</th></tr></thead>
+        <thead><tr><th>证据</th><th>支持的说法</th><th>不能推出</th></tr></thead>
         <tbody>
-          <tr><td>PERMANOVA + PERMDISP</td><td>缁勫埆涓庣兢钀界粍鎴愮浉鍏筹紝涓旂粍鍐呯鏁ｅ害涓嶅悓</td><td>缁勫埆瀵艰嚧宸紓锛屾垨鍙湅缁勪腑蹇?/td></tr>
-          <tr><td>Chao1 / ACE</td><td>浼拌鎬讳赴瀵屽害瀛樺湪缁勯棿宸紓</td><td>鎵€鏈夊鏍锋€ф寚鏍囬兘涓嶅悓</td></tr>
-          <tr><td>Wilcoxon + FDR</td><td>鑻ュ共灞炵殑缁勯棿鐩稿涓板害杈冮珮鎴栬緝浣?/td><td>宸查獙璇佺敓鐗╂爣蹇楃墿鎴栧姛鑳芥満鍒?/td></tr>
-          <tr><td>db-RDA / envfit</td><td>鐜鍙橀噺涓庣兢钀界粨鏋勫瓨鍦ㄥ叧鑱?/td><td>鐜鍙橀噺椹卞姩浜嗙兢钀藉彉鍖?/td></tr>
+          <tr><td>PERMANOVA + PERMDISP</td><td>组别与群落组成相关，且组内离散度不同</td><td>组别导致差异，或只看组中心</td></tr>
+          <tr><td>Chao1 / ACE</td><td>估计总丰富度存在组间差异</td><td>所有多样性指标都不同</td></tr>
+          <tr><td>Wilcoxon + FDR</td><td>若干属的组间相对丰度较高或较低</td><td>已验证生物标志物或功能机制</td></tr>
+          <tr><td>db-RDA / envfit</td><td>环境变量与群落结构存在关联</td><td>环境变量驱动了群落变化</td></tr>
         </tbody>
       </table>
-      <div class="callout" style="margin-top:18px"><strong>鍏抽敭璁捐闄愬埗锛?/strong>IW 鐨?30 涓牱鏈叏閮ㄦ槸闈炵洂鍦燂紝CW 鍜?TW 鐨?60 涓牱鏈叏閮ㄤ负鐩愬湡锛涘湴鍩熷垎甯冧篃涓嶅悓銆傚洜姝ゆ箍鍦扮被鍒€佺洂搴︺€佸湴鍩熶笌鐩稿叧鐜鍙橀噺鏃犳硶琚媶寮€銆?/div>
+      <div class="callout" style="margin-top:18px"><strong>关键设计限制：</strong>IW 的 30 个样本全部是非盐土，CW 和 TW 的 60 个样本全部为盐土；地域分布也不同。因此湿地类别、盐度、地域与相关环境变量无法被拆开。</div>
     </section>
 
     <section id="reproduce">
-      <div class="section-head"><div class="kicker">05 路 Reproducibility</div><h2>浠ｇ爜銆佺粨鏋滀笌澶嶇幇鍏ュ彛</h2></div>
+      <div class="section-head"><div class="kicker">05 · Reproducibility</div><h2>代码、结果与复现入口</h2></div>
       <div class="grid two">
-        <div class="card"><h3>鑷缓 SKILL</h3><p>浠诲姟杈圭晫銆佽緭鍏ヨ鑼冦€佹墽琛岃鍒欍€佸垎鏋愯矾鐢便€佺粨璁虹瓑绾у拰浜や粯鐗╅兘淇濆瓨鍦ㄤ粨搴撱€?/p><a href="https://github.com/dingbr123/microeco-amplicon-ai4s/blob/main/skills/microeco-amplicon/SKILL.md">鏌ョ湅 SKILL.md 鈫?/a></div>
-        <div class="card"><h3>鐪熷疄璋冪敤璁板綍</h3><p>璁板綍浜嗛娆¤繍琛屽彂鐜扮殑涓や釜闂銆佷慨澶嶆柟寮忋€佷粠闆跺楠屽拰瀵硅薄绾ф柇瑷€銆?/p><a href="https://github.com/dingbr123/microeco-amplicon-ai4s/blob/main/analysis/workflow-call-log.md">鏌ョ湅璋冪敤璁板綍 鈫?/a></div>
-        <div class="card"><h3>鍒嗘瀽鑴氭湰</h3><p>鍖呮嫭鐜妫€鏌ャ€佸畼鏂?smoke test 鍜岄厤缃┍鍔ㄧ殑鐢ㄦ埛椤圭洰鍏ュ彛銆?/p><a href="https://github.com/dingbr123/microeco-amplicon-ai4s/tree/main/analysis/scripts">鏌ョ湅鑴氭湰 鈫?/a></div>
-        <div class="card"><h3>缁撴灉涓庢姤鍛?/h3><p>5 寮犲浘銆?0 涓粺璁?涓板害鏂囨湰銆丷6 瀵硅薄銆乻ession 淇℃伅涓庡畬鏁寸粨璁恒€?/p><a href="research-conclusions.md">涓嬭浇 Markdown 鎶ュ憡 鈫?/a></div>
+        <div class="card"><h3>自建 SKILL</h3><p>任务边界、输入规范、执行规则、分析路由、结论等级和交付物都保存在仓库。</p><a href="https://github.com/dingbr123/microeco-amplicon-ai4s/blob/main/skills/microeco-amplicon/SKILL.md">查看 SKILL.md →</a></div>
+        <div class="card"><h3>真实调用记录</h3><p>记录了首次运行发现的两个问题、修复方式、从零复验和对象级断言。</p><a href="https://github.com/dingbr123/microeco-amplicon-ai4s/blob/main/analysis/workflow-call-log.md">查看调用记录 →</a></div>
+        <div class="card"><h3>分析脚本</h3><p>包括环境检查、官方 smoke test 和配置驱动的用户项目入口。</p><a href="https://github.com/dingbr123/microeco-amplicon-ai4s/tree/main/analysis/scripts">查看脚本 →</a></div>
+        <div class="card"><h3>结果与报告</h3><p>5 张图、20 个统计/丰度文本、R6 对象、session 信息与完整结论。</p><a href="research-conclusions.md">下载 Markdown 报告 →</a></div>
       </div>
       <div class="downloads">
-        <a href="alpha_kw.csv">Alpha 妫€楠?/a><a href="permanova.csv">PERMANOVA</a>
-        <a href="genus_wilcox.csv">宸紓灞?/a><a href="dbrda_envfit.txt">鐜鎷熷悎</a>
+        <a href="alpha_kw.csv">Alpha 检验</a><a href="permanova.csv">PERMANOVA</a>
+        <a href="genus_wilcox.csv">差异属</a><a href="dbrda_envfit.txt">环境拟合</a>
       </div>
     </section>
   </main>
-  <footer>漏 2026 dingbr123 路 microeco-amplicon AI4S project 路 浠呬娇鐢ㄥ畼鏂瑰叕寮€绀轰緥鏁版嵁涓庡叕寮€鍒嗘瀽缁撴灉</footer>
+  <footer>© 2026 dingbr123 · microeco-amplicon AI4S project · 仅使用官方公开示例数据与公开分析结果</footer>
   <script>
     const buttons = document.querySelectorAll('[data-target]');
     const panels = document.querySelectorAll('.figure-panel');
@@ -105,4 +105,3 @@
   </script>
 </body>
 </html>
-
